@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelLab · The AI Research Strategist</title>
+<style>
+:root{--azure:#3D5591;--indigo:#5368A6;--slate:#8A9CBF;--olive:#C9A84B;--amber:#BF8B2A;--bg:#F5F7FB;--panel:#fff;--ink:#1B2238;--ink2:#47506B;--line:#D5DBE8;--olive-bg:#F6EDD2;--slate-bg:#E8EDF6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--azure)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:20px;color:var(--azure);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 2px}
+nav a.l:hover{color:var(--azure);text-decoration:underline}
+.btn{display:inline-block;font:inherit;font-weight:600;font-size:16px;background:var(--azure);color:#fff;border:2px solid var(--azure);border-radius:8px;padding:10px 20px;min-height:44px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--indigo);border-color:var(--indigo)}
+.btn.alt{background:transparent;color:var(--azure)}
+.btn.alt:hover{background:var(--slate-bg)}
+.btn:disabled{background:var(--slate);border-color:var(--slate);color:var(--ink);cursor:not-allowed}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h1{font-size:46px;line-height:1.15;margin:0 0 16px;letter-spacing:-.5px}
+h2{font-size:30px;margin:0 0 16px;line-height:1.25}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:var(--ink2);max-width:640px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.learn{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--olive);border-radius:8px;padding:20px 24px}
+.learn ul{margin:8px 0 0;padding-left:20px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--azure);padding-top:12px}
+.steps li::before{content:counter(s);display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--olive);color:var(--ink);font-weight:700;margin-bottom:8px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;min-height:48px}
+details>div{padding:0 18px 12px}
+#play{background:var(--panel)}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.scen button{text-align:left;font:inherit;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:18px;cursor:pointer;color:var(--ink)}
+.scen button:hover{border-color:var(--azure)}
+.scen b{display:block;font-size:19px;margin-bottom:6px;color:var(--azure)}
+.status{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;background:var(--azure);color:#fff;border-radius:8px;padding:14px 20px;margin-bottom:20px}
+.status strong{font-size:22px}
+.status .b{margin-left:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 16px;padding:12px 16px 8px}
+legend{font-weight:700;padding:0 6px;color:var(--azure)}
+.f{display:flex;flex-direction:column;margin-bottom:12px}
+.f label,.chk{font-size:15px;font-weight:600}
+.f small{font-weight:400;color:var(--ink2);font-size:14px}
+select,input[type=number]{font:inherit;padding:9px 10px;min-height:44px;border:1px solid var(--slate);border-radius:6px;background:#fff;color:var(--ink);margin-top:4px;width:100%}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--azure)}
+.note,.warn,.err{border-radius:6px;padding:10px 14px;margin:0 0 10px;font-size:15px;border-left:6px solid var(--slate);background:var(--slate-bg)}
+.warn{border-left-color:var(--amber);background:var(--olive-bg)}
+.err{border-left-color:var(--amber);background:var(--olive-bg);font-weight:600}
+.badge{display:inline-block;font-size:13px;font-weight:600;border-radius:4px;padding:1px 7px;vertical-align:middle;white-space:nowrap}
+.meas{border:1px solid var(--azure);color:var(--azure)}
+.sim{border:1px dashed var(--amber);background:var(--olive-bg);color:var(--ink)}
+.tw{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:640px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--ink2)}
+.report{background:var(--olive-bg);border:2px solid var(--olive);border-radius:8px;padding:20px 24px;margin-top:24px}
+.report dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:12px 0}
+.report dt{font-weight:600}.report dd{margin:0}
+footer{padding:32px 0;color:var(--ink2);font-size:15px}
+@media(max-width:820px){h1{font-size:36px}.hero,.grid,.scen{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}section{padding:44px 0}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}nav{gap:10px 14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+  <a class="logo" href="#home">ModelLab</a>
+  <a class="l" href="#home">Home</a><a class="l" href="#how">How it works</a><a class="l" href="#guide">User guide</a><a class="l" href="#about">About</a>
+  <a class="btn" href="#play">Play now</a>
+</nav></div></header>
+<main>
+<section id="home"><div class="wrap hero">
+  <div>
+    <h1>Run real experiments on a limited budget.</h1>
+    <p class="lead">ModelLab is a strategy game where you act as a machine learning researcher. Every experiment trains a real model. Your job is to reach a result you can defend with honest evidence, not just a high number.</p>
+    <p><a class="btn" href="#play">Start a campaign</a> &nbsp; <a class="btn alt" href="#how">How it works</a></p>
+  </div>
+  <div class="learn"><h3>What you will practise</h3><ul>
+    <li>Spotting data leakage</li><li>Choosing a fair validation method</li><li>Picking a metric that fits the problem</li><li>Spending a fixed budget wisely</li></ul></div>
+</div></section>
+
+<section id="how"><div class="wrap"><h2>How it works</h2>
+<ol class="steps">
+  <li><h3>Read the mission</h3><p>Pick a scenario. You get a dataset description and 14 credits.</p></li>
+  <li><h3>Configure</h3><p>Choose a model, preprocessing, feature selection, metric and validation.</p></li>
+  <li><h3>Run for real</h3><p>The experiment trains with cross-validation. Credits are spent. Results are measured.</p></li>
+  <li><h3>Defend your pick</h3><p>Submit one experiment as final. A hidden test set reveals how honest your evidence was.</p></li>
+</ol></div></section>
+
+<section id="play"><div class="wrap"><h2>Play</h2>
+<div id="msg" class="err" role="alert" hidden></div>
+<div id="pick"><p>Choose a scenario to begin a new campaign.</p><div class="scen" id="scen"></div></div>
+<div id="bench" hidden>
+  <div class="status" aria-live="polite"><div><span id="ttl" style="font-weight:700"></span><br><span id="blurb"></span></div>
+    <div>Credits <strong id="cred"></strong> <span class="badge sim" style="background:#fff">simulated</span></div>
+    <div class="b"><button class="btn alt" id="newc" style="color:#fff;border-color:#fff">New campaign</button></div></div>
+  <div class="grid">
+    <div>
+      <fieldset><legend>1 · Model</legend>
+        <div class="f"><label for="model">Model family</label><select id="model"><option value="logreg">Logistic regression (cost 1)</option><option value="tree">Decision tree (cost 1)</option><option value="forest">Random forest (cost 3)</option><option value="boosting">Gradient boosting (cost 4)</option></select></div>
+        <div class="f" id="fC"><label for="C">Regularisation C</label><input id="C" type="number" value="1" min="0.001" max="100" step="any"><small>Smaller values keep the model simpler.</small></div>
+        <div class="f" id="fD"><label for="max_depth">Maximum depth</label><input id="max_depth" type="number" min="1" max="30" placeholder="No limit"><small>Deeper trees can memorise the training data.</small></div>
+        <div class="f" id="fN"><label for="n_estimators">Number of trees</label><input id="n_estimators" type="number" value="100" min="10" max="300"></div>
+        <label class="chk" id="fW"><input type="checkbox" id="class_weight"> Balance class weights</label>
+      </fieldset>
+      <fieldset><legend>2 · Data preparation</legend>
+        <label class="chk"><input type="checkbox" id="scale" checked> Standardise features</label>
+        <div class="f"><label for="select_k">Keep only the top K features</label><input id="select_k" type="number" min="1" placeholder="Keep all"><small>Ranked by how well each separates the classes.</small></div>
+        <label class="chk" id="fI"><input type="checkbox" id="inside" checked> Select features inside each validation fold (correct)</label>
+      </fieldset>
+      <fieldset><legend>3 · Validation and metric</legend>
+        <div class="f"><label for="folds">Cross-validation folds</label><select id="folds"><option>3</option><option selected>5</option><option value="10">10 (+1 credit)</option></select></div>
+        <div class="f"><label for="metric">Selection metric</label><select id="metric"><option value="accuracy">Accuracy</option><option value="balanced_accuracy">Balanced accuracy</option><option value="f1_macro">Macro-F1</option><option value="roc_auc">ROC AUC</option></select></div>
+      </fieldset>
+    </div>
+    <div>
+      <h3>Pre-flight check</h3><div id="pf" aria-live="polite"></div>
+      <p><button class="btn" id="run">Run experiment</button></p>
+      <p id="runmsg" aria-live="polite"></p>
+      <p class="note">Cost is a game price <span class="badge sim">simulated</span>. Scores and timings are measured on your computer <span class="badge meas">measured</span>.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">Experiments</h3>
+  <div class="tw"><table><thead><tr><th>#</th><th>Setup</th><th>Validation score <span class="badge meas">measured</span></th><th>Train score</th><th>Train minus validation</th><th>Time</th><th>Cost</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p id="empty" class="note">No experiments yet. Configure one above and press Run.</p>
+  <div id="report" hidden></div>
+</div></div></section>
+
+<section id="guide"><div class="wrap"><h2>User guide</h2>
+<details open><summary>Quick start</summary><div><p>Choose a scenario, adjust the settings, check the pre-flight messages and press Run. Each run takes a few seconds. When you trust one result, press Submit as final on its row. You can submit once per campaign.</p></div></details>
+<details><summary>Reading the results</summary><div><p>The validation score is the average over the cross-validation folds. The train score comes from fitting on all development data and scoring the same data. A large gap between them suggests overfitting. The hidden test score is revealed only after you submit.</p></div></details>
+<details><summary>Measured or simulated?</summary><div><p>Scores, timings and memory are measured from real runs. Credits and their prices are a game mechanic. Memory shows the peak of Python allocations only, so it underestimates native library memory.</p></div></details>
+<details><summary>Common messages</summary><div><p><b>Invalid configuration:</b> a setting is out of range. The message names it, and nothing is charged. <b>Not enough credits:</b> choose a cheaper model or fewer folds. <b>Campaign locked:</b> you already submitted a final experiment, so start a new campaign.</p></div></details>
+</div></section>
+
+<section id="about"><div class="wrap"><h2>About</h2>
+<p class="lead">ModelLab teaches experimental discipline in machine learning. The data are synthetic so the true answer is known, which lets the game show you when your evidence was misleading. Everything runs on your own computer with no paid services.</p></div></section>
+</main>
+<footer><div class="wrap">ModelLab runs locally. No data leaves your computer.</div></footer>
+<script>
+const $=s=>document.querySelector(s),V=id=>$("#"+id);
+let cid=null,camp=null,timer=null;
+try{cid=+localStorage.getItem("ml_cid")||null}catch(e){}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f3=x=>x.toFixed(3);
+async function api(path,body){
+  const r=await fetch(path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.message||"Request failed ("+r.status+")");e.code=j.error;throw e}
+  return j}
+function say(t){const m=V("msg");m.textContent=t?"Error: "+t:"";m.hidden=!t}
+function cfg(){const k=V("select_k").value.trim(),d=V("max_depth").value.trim();
+  return{model:V("model").value,metric:V("metric").value,folds:+V("folds").value,scale:V("scale").checked,class_weight:V("class_weight").checked,
+    C:+V("C").value,n_estimators:+V("n_estimators").value,max_depth:d?+d:null,select_k:k?+k:null,select_inside_cv:V("inside").checked}}
+function toggle(){const m=V("model").value;
+  V("fC").hidden=m!=="logreg";V("fD").hidden=m==="logreg";V("fN").hidden=!(m==="forest"||m==="boosting");
+  V("fW").hidden=m==="boosting";V("fI").hidden=!V("select_k").value.trim()}
+async function preflight(){
+  if(!cid)return;const box=V("pf");
+  try{const p=await api("/api/campaigns/"+cid+"/preflight",{config:cfg()});
+    let h="";for(const w of p.warnings)h+=`<div class="${w.level==="warning"?"warn":"note"}"><b>${w.level==="warning"?"⚠ Warning:":"ℹ Note:"}</b> ${esc(w.text)}</div>`;
+    if(!p.warnings.length)h+='<div class="note"><b>✓ No problems found.</b></div>';
+    h+=`<p>Cost: <b>${p.cost} credit${p.cost>1?"s":""}</b> <span class="badge sim">simulated</span>. You have ${p.credits_left}.</p>`;
+    if(!p.affordable&&!p.locked)h+='<div class="err">✕ Not enough credits for this setup. Pick a cheaper one.</div>';
+    box.innerHTML=h;V("run").disabled=!p.affordable||p.locked}
+  catch(e){box.innerHTML='<div class="err">✕ '+esc(e.message)+"</div>";V("run").disabled=true}}
+function schedule(){toggle();clearTimeout(timer);timer=setTimeout(preflight,250)}
+function setup(c){const x=[c.model];if(c.model==="logreg")x.push("C="+c.C);else{if(c.max_depth)x.push("depth "+c.max_depth);if(c.model!=="tree")x.push(c.n_estimators+" trees")}
+  x.push(c.scale?"scaled":"unscaled");if(c.select_k)x.push("top "+c.select_k+" features, chosen "+(c.select_inside_cv?"inside folds":"on all rows"));
+  if(c.class_weight)x.push("balanced");x.push(c.folds+"-fold, "+c.metric);return x.join(" · ")}
+function render(){
+  V("pick").hidden=true;V("bench").hidden=false;
+  V("ttl").textContent=camp.title;V("blurb").textContent=camp.blurb;V("cred").textContent=camp.credits_left+" / "+camp.budget;
+  const best=camp.best,rows=V("rows");rows.innerHTML="";
+  camp.experiments.forEach(e=>{const r=e.result,isBest=best[r.metric]&&best[r.metric].id===e.id,fin=camp.report&&camp.report.experiment_id===e.id;
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${e.id}</td><td>${esc(setup(e.config))}${e.warnings.some(w=>w.level==="warning")?" <b>⚠ had warnings</b>":""}</td><td><b>${f3(r.cv_mean)}</b> ± ${f3(r.cv_std)}${isBest?' <span class="badge meas">best for '+esc(r.metric)+"</span>":""}</td><td>${f3(r.train_score)}</td><td>${r.gap>=0?"+":""}${f3(r.gap)}</td><td>${r.seconds}s</td><td>${e.cost}</td><td>${camp.submitted?(fin?"<b>Final</b>":""):'<button class="btn alt sub" data-id="'+e.id+'">Submit as final</button>'}</td>`;
+    rows.appendChild(tr)});
+  V("empty").hidden=camp.experiments.length>0;
+  document.querySelectorAll(".sub").forEach(b=>b.onclick=()=>submit(+b.dataset.id));
+  const rp=V("report");rp.hidden=!camp.report;
+  if(camp.report){const r=camp.report;rp.innerHTML=`<h3>Final report</h3><dl><dt>Validation score</dt><dd>${f3(r.cv_score)} <span class="badge meas">measured</span></dd><dt>Hidden test score</dt><dd>${f3(r.test_score)} <span class="badge meas">measured</span></dd><dt>Test accuracy / balanced</dt><dd>${f3(r.test_accuracy)} / ${f3(r.test_balanced_accuracy)}</dd><dt>Evidence gap</dt><dd>${r.gap>=0?"+":""}${f3(r.gap)} (validation minus test)</dd><dt>Game score</dt><dd><b>${r.score} / 100</b> <span class="badge sim">simulated</span></dd></dl>${r.verdict.map(v=>"<p>"+esc(v)+"</p>").join("")}<p class="note">${esc(r.formula)}</p>`}
+  V("run").hidden=camp.submitted;schedule()}
+async function start(id){say("");try{camp=await api("/api/campaigns",{scenario:id});cid=camp.id;try{localStorage.setItem("ml_cid",cid)}catch(e){}render()}catch(e){say(e.message)}}
+async function run(){say("");const b=V("run");b.disabled=true;V("runmsg").textContent="Running a real experiment. This can take a few seconds…";
+  try{camp=await api("/api/campaigns/"+cid+"/experiments",{config:cfg()});V("runmsg").textContent="Done. Result added below.";render()}
+  catch(e){V("runmsg").textContent="";say(e.message);b.disabled=false;preflight()}}
+async function submit(id){if(!confirm("Submit experiment "+id+" as your final answer? You can only do this once, and the hidden test score will be revealed."))return;
+  try{camp=await api("/api/campaigns/"+cid+"/submit",{experiment_id:id});render();V("report").scrollIntoView({behavior:"smooth"})}catch(e){say(e.message)}}
+V("newc").onclick=()=>{if(!camp.submitted&&!confirm("Leave this campaign? You can’t return to it from here."))return;cid=camp=null;try{localStorage.removeItem("ml_cid")}catch(e){}V("bench").hidden=true;V("pick").hidden=false;V("report").hidden=true;say("")};
+document.querySelectorAll("select,input").forEach(el=>el.addEventListener("input",schedule));
+V("run").onclick=run;
+(async()=>{
+  try{const s=await api("/api/scenarios");V("scen").innerHTML=s.map(x=>`<button data-id="${x.id}"><b>${esc(x.title)}</b>${esc(x.blurb)}<br><small>${x.n_dev} rows · ${x.n_features} features · ${x.budget} credits</small></button>`).join("");
+    document.querySelectorAll("#scen button").forEach(b=>b.onclick=()=>start(b.dataset.id))}catch(e){say("Could not load scenarios. Is the server running? "+e.message)}
+  if(cid){try{camp=await api("/api/campaigns/"+cid);render()}catch(e){cid=null}}
+  toggle()})();
+</script>
+</body>
+</html>
